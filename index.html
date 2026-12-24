@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10143b">
+  <title>Star Catcher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="game-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">✦</div>
+        <div><p class="eyebrow">A LITTLE ARCADE ADVENTURE</p><h1>Star Catcher</h1></div>
+      </div>
+      <p class="tagline">Catch the glow. Dodge the boom.</p>
+    </header>
+
+    <section class="game-card" aria-label="Star Catcher game">
+      <div class="hud" aria-live="polite">
+        <div class="stat"><span class="stat-label">SCORE</span><strong id="score">000</strong></div>
+        <div class="stat lives-stat"><span class="stat-label">LIVES</span><strong id="lives" aria-label="3 lives">❤️❤️❤️</strong></div>
+      </div>
+
+      <div class="play-area" id="playArea">
+        <canvas id="gameCanvas" aria-label="Game area. Move the basket to catch stars and avoid bombs."></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-sparkle" aria-hidden="true">✦</div>
+          <h2 id="overlayTitle">Ready, star catcher?</h2>
+          <p id="overlayMessage">Move your basket, grab the stars, and steer clear of bombs.</p>
+          <button id="startButton" class="primary-button">Start Game <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+
+      <div class="game-footer">
+        <p class="controls-hint"><span class="key">←</span><span class="key">→</span> Move basket <span class="hint-divider">·</span> On mobile, drag in the sky</p>
+        <div class="game-actions">
+          <button id="pauseButton" class="restart-button" type="button" aria-label="Pause game" disabled>PAUSE</button>
+          <button id="soundButton" class="restart-button" type="button" aria-label="Mute sound" aria-pressed="true">SOUND ON</button>
+          <button id="restartButton" class="restart-button" type="button" aria-label="Restart game">↻ <span>Restart</span></button>
+        </div>
+      </div>
+    </section>
+    <footer class="page-footer"><a href="https://sites.google.com/view/gks-lets-excel/resources/web-apps/" target="_blank" rel="noopener noreferrer">GKS LETS EXCEL</a></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
