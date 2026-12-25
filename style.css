@@ -8,6 +8,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   min-height: 100vh; margin: 0; padding: 32px 20px;
   display: grid; place-items: center; overflow-x: hidden;
@@ -30,10 +31,40 @@ h1, h2 { font-family: 'Trebuchet MS', 'Segoe UI', sans-serif; }
 h1 { margin: 0; font-size: clamp(25px, 5vw, 34px); line-height: 1.05; letter-spacing: -.045em; }
 .tagline { margin: 0 0 3px; color: #c4c7e1; font-size: 13px; }
 .game-card { padding: 14px; border: 1px solid #a6b4ff2e; border-radius: 24px; background: var(--panel); box-shadow: 0 24px 70px #07091e80, inset 0 1px #ffffff12; backdrop-filter: blur(12px); }
+.leaderboard-card { margin-top: 14px; padding: 18px; border: 1px solid #a6b4ff2e; border-radius: 20px; background: var(--panel); box-shadow: 0 18px 45px #07091e55; }
+.leaderboard-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+.leaderboard-heading .eyebrow { margin-bottom: 5px; }
+.leaderboard-heading h2 { margin: 0; font-size: 22px; }
+.leaderboard-status, .leaderboard-run-status { margin: 0; color: #c1c6e5; font-size: 12px; line-height: 1.5; }
+.leaderboard-run-status { margin: 12px 0; color: var(--cyan); }
+.leaderboard-confirm-backdrop { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: #080b20c9; }
+.leaderboard-confirm-card { width: min(460px, 100%); padding: 22px; border: 1px solid #a6b4ff55; border-radius: 20px; background: #1c214e; box-shadow: 0 24px 70px #07091ecc; text-align: center; }
+.leaderboard-confirm-card h3 { margin: 0 0 8px; color: #ffe58a; font-size: 24px; }
+.leaderboard-confirm-card p { margin: 10px 0; color: #cbd0ed; font-size: 13px; line-height: 1.5; }
+.leaderboard-confirm-card .leaderboard-confirm-highlight { color: var(--cyan); font-size: 18px; font-weight: 700; }
+.leaderboard-confirm-stats { display: flex; justify-content: center; gap: 24px; margin: 17px 0; }
+.leaderboard-confirm-stats div { display: grid; gap: 4px; }
+.leaderboard-confirm-stats dt { color: #9ca5d2; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.leaderboard-confirm-stats dd { margin: 0; color: #fff; font-size: 18px; font-weight: 700; }
+.leaderboard-confirm-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 16px; }
+.leaderboard-confirm-actions .primary-button { justify-content: center; gap: 8px; }
+.leaderboard-name-form { display: flex; align-items: center; gap: 9px; margin: 12px 0; }
+.leaderboard-name-form label { color: #c1c6e5; font-size: 12px; }
+.leaderboard-name-form input { min-width: 0; flex: 1; padding: 9px 11px; border: 1px solid #a6b4ff70; border-radius: 9px; color: var(--ink); background: #111438; font: inherit; }
+.leaderboard-name-form .primary-button { padding: 9px 12px; }
+.leaderboard-table-wrap { overflow-x: auto; }
+.leaderboard-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 13px; text-align: left; }
+.leaderboard-table th, .leaderboard-table td { padding: 9px 10px; border-bottom: 1px solid #a6b4ff20; }
+.leaderboard-table th { color: var(--cyan); font-size: 9px; letter-spacing: .16em; }
+.leaderboard-table td:first-child, .leaderboard-table th:first-child { width: 42px; color: #b7bddc; }
+.leaderboard-table td:nth-child(n+3), .leaderboard-table th:nth-child(n+3) { text-align: right; white-space: nowrap; }
+.leaderboard-table tbody tr:last-child td { border-bottom: 0; }
 .hud { display: flex; justify-content: space-between; align-items: center; padding: 4px 9px 13px; }
 .stat { display: grid; gap: 2px; }
 .stat-label { color: #9ca5d2; font-size: 9px; font-weight: 700; letter-spacing: .2em; }
 .stat strong { color: #fff; font-family: 'Trebuchet MS', 'Segoe UI', sans-serif; font-size: 22px; letter-spacing: .08em; }
+.level-stat { text-align: center; }
+.level-stat strong { color: var(--cyan); font-size: 24px; }
 .lives-stat { text-align: right; }
 #lives { font-family: 'DM Sans', sans-serif; font-size: 17px; letter-spacing: 2px; }
 .play-area { position: relative; height: min(57vh, 440px); min-height: 280px; overflow: hidden; border: 1px solid #8b9bf53a; border-radius: 17px; background: linear-gradient(180deg, #171b4a 0%, #22265f 58%, #30336c 100%); }
@@ -44,6 +75,9 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .overlay-sparkle { color: #ffe28a; font-size: 34px; line-height: 1; text-shadow: 0 0 22px #ffc769; }
 .overlay h2 { margin: 12px 0 6px; font-size: clamp(22px, 4vw, 29px); letter-spacing: -.04em; }
 .overlay p { max-width: 330px; margin: 0 0 22px; color: #c1c6e5; font-size: 13px; line-height: 1.6; }
+.test-level-control { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; color: var(--cyan); font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.test-level-control select { padding: 8px 11px; border: 1px solid #a6b4ff70; border-radius: 9px; color: var(--ink); background: #1c214e; font: inherit; letter-spacing: normal; }
+.level-transition-actions { display: flex; align-items: center; gap: 10px; }
 button { font: inherit; cursor: pointer; }
 .primary-button { display: inline-flex; align-items: center; gap: 19px; padding: 12px 19px; border: 0; border-radius: 12px; color: #252044; font-size: 13px; font-weight: 700; background: linear-gradient(135deg, #ffe58a, #ff9fc5); box-shadow: 0 7px 20px #fa8cb447; transition: transform .15s, box-shadow .15s; }
 .primary-button:hover { transform: translateY(-2px); box-shadow: 0 10px 25px #fa8cb46b; }
@@ -77,4 +111,12 @@ button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
   .game-footer .controls-hint { flex-basis: 100%; }
   .game-actions { gap: 5px; }
   .game-actions .restart-button { font-size: 9px; padding: 5px 6px; }
+  .leaderboard-card { padding: 14px 10px; }
+  .leaderboard-heading { align-items: start; flex-direction: column; gap: 5px; }
+  .leaderboard-name-form { align-items: stretch; flex-wrap: wrap; }
+  .leaderboard-name-form label { flex-basis: 100%; }
+  .leaderboard-name-form input { flex-basis: 100%; }
+  .leaderboard-confirm-card { padding: 19px 14px; }
+  .leaderboard-confirm-actions { flex-direction: column; }
+  .leaderboard-confirm-actions button { justify-content: center; }
 }
