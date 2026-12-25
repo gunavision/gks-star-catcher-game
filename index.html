@@ -20,6 +20,7 @@
     <section class="game-card" aria-label="Star Catcher game">
       <div class="hud" aria-live="polite">
         <div class="stat"><span class="stat-label">SCORE</span><strong id="score">000</strong></div>
+        <div class="stat level-stat"><span class="stat-label">LEVEL</span><strong id="level">01 / 10</strong></div>
         <div class="stat lives-stat"><span class="stat-label">LIVES</span><strong id="lives" aria-label="3 lives">❤️❤️❤️</strong></div>
       </div>
 
@@ -29,6 +30,20 @@
           <div class="overlay-sparkle" aria-hidden="true">✦</div>
           <h2 id="overlayTitle">Ready, star catcher?</h2>
           <p id="overlayMessage">Move your basket, grab the stars, and steer clear of bombs.</p>
+          <label id="testLevelControl" class="test-level-control" hidden>
+            <span>TEST LEVEL</span>
+            <select id="testLevelSelect" aria-label="Select test level">
+              <option value="1">Level 1</option><option value="2">Level 2</option>
+              <option value="3">Level 3</option><option value="4">Level 4</option>
+              <option value="5">Level 5</option><option value="6">Level 6</option>
+              <option value="7">Level 7</option><option value="8">Level 8</option>
+              <option value="9">Level 9</option><option value="10">Level 10</option>
+            </select>
+          </label>
+          <div id="levelTransitionActions" class="level-transition-actions" hidden>
+            <button id="levelYesButton" class="primary-button" type="button">YES</button>
+            <button id="levelNoButton" class="restart-button" type="button">NO</button>
+          </div>
           <button id="startButton" class="primary-button">Start Game <span aria-hidden="true">→</span></button>
         </div>
       </div>
@@ -40,6 +55,42 @@
           <button id="soundButton" class="restart-button" type="button" aria-label="Mute sound" aria-pressed="true">SOUND ON</button>
           <button id="restartButton" class="restart-button" type="button" aria-label="Restart game">↻ <span>Restart</span></button>
         </div>
+      </div>
+    </section>
+    <section class="leaderboard-card" aria-labelledby="leaderboardTitle">
+      <div class="leaderboard-heading">
+        <div><p class="eyebrow">THE NIGHT SKY'S BEST</p><h2 id="leaderboardTitle">Top 10 Catchers</h2></div>
+        <p id="leaderboardStatus" class="leaderboard-status" aria-live="polite">Loading leaderboard…</p>
+      </div>
+      <p id="leaderboardRunStatus" class="leaderboard-run-status" aria-live="polite" hidden></p>
+      <button id="leaderboardRetryButton" class="restart-button" type="button" hidden>Check eligibility again</button>
+      <div id="leaderboardConfirmDialog" class="leaderboard-confirm-backdrop" role="dialog" aria-modal="true" aria-labelledby="leaderboardConfirmTitle" hidden>
+        <section class="leaderboard-confirm-card">
+          <h3 id="leaderboardConfirmTitle">Congratulations!</h3>
+          <p class="leaderboard-confirm-highlight">You made the Top 10!</p>
+          <p>Your score qualifies for the Star Catcher leaderboard.</p>
+          <dl class="leaderboard-confirm-stats">
+            <div><dt>Score</dt><dd id="leaderboardConfirmScore"></dd></div>
+            <div><dt>Level</dt><dd id="leaderboardConfirmLevel"></dd></div>
+            <div><dt>Provisional Rank</dt><dd id="leaderboardConfirmRank"></dd></div>
+          </dl>
+          <p>Would you like to submit your name to the Star Catcher Top 10 leaderboard?</p>
+          <div class="leaderboard-confirm-actions">
+            <button id="leaderboardConfirmYes" class="primary-button" type="button">YES, Submit My Name</button>
+            <button id="leaderboardConfirmNo" class="restart-button" type="button">NO, Maybe Next Time</button>
+          </div>
+        </section>
+      </div>
+      <form id="leaderboardNameForm" class="leaderboard-name-form" hidden novalidate>
+        <label for="leaderboardPlayerName">Your name</label>
+        <input id="leaderboardPlayerName" name="player_name" type="text" maxlength="20" autocomplete="nickname" required>
+        <button id="leaderboardSubmitButton" class="primary-button" type="submit">Submit score</button>
+      </form>
+      <div class="leaderboard-table-wrap">
+        <table class="leaderboard-table">
+          <thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col">Score</th><th scope="col">Level</th><th scope="col">Date &amp; Time</th></tr></thead>
+          <tbody id="leaderboardRows"><tr><td colspan="5">Loading scores…</td></tr></tbody>
+        </table>
       </div>
     </section>
     <footer class="page-footer"><a href="https://sites.google.com/view/gks-lets-excel/resources/web-apps/" target="_blank" rel="noopener noreferrer">GKS LETS EXCEL</a></footer>
